@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141a17" media="(prefers-color-scheme: dark)">
+<title>Brain</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>Brain</h1>
+  <span id="status" role="status"></span>
+  <button id="refresh" type="button" class="quiet">Refresh</button>
+</header>
+
+<div id="errors" role="alert"></div>
+
+<form id="add" autocomplete="off" hidden>
+  <div class="row">
+    <input name="text" aria-label="New task" placeholder="What needs doing?" enterkeyhint="done" required>
+    <button>Add</button>
+  </div>
+  <details>
+    <summary>Date, area, promised to</summary>
+    <div class="grid">
+      <label>Due <input name="due" type="date"></label>
+      <label>Area <input name="area" list="area-list"></label>
+      <label>Promised to <input name="for"></label>
+    </div>
+  </details>
+  <label id="add-source-field" class="inline" hidden>Save in <select id="add-source"></select></label>
+</form>
+
+<main id="main"></main>
+
+<form id="connect" autocomplete="off" hidden>
+  <h2>Connect a repo</h2>
+  <label>Label <input name="label" value="Home" maxlength="20" required></label>
+  <label>Repo <input name="repo" placeholder="owner/shared-brain" autocapitalize="off" spellcheck="false" required></label>
+  <label>GitHub key <input name="token" type="password" placeholder="github_pat_…" required></label>
+  <button name="submit">Connect</button>
+  <p id="connect-message" role="alert"></p>
+  <details>
+    <summary>How to make a key</summary>
+    <ol>
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">GitHub's new fine-grained token page</a>.</li>
+      <li>Choose an expiry date.</li>
+      <li>Under Repository access, choose Only select repositories, then this one repo.</li>
+      <li>Under Permissions, add Contents with Read and write.</li>
+      <li>Generate it and paste it here.</li>
+    </ol>
+  </details>
+  <p class="hint">The key is stored only in this browser and sent only to GitHub. Anyone who can use this device unlocked can read the notes.</p>
+</form>
+
+<nav aria-label="Views">
+  <button type="button" data-view="today">Today</button>
+  <button type="button" data-view="all">All</button>
+  <button type="button" data-view="areas">Areas</button>
+  <button type="button" data-view="settings">Settings</button>
+</nav>
+
+<dialog id="edit" aria-label="Edit task">
+  <form id="edit-form" autocomplete="off">
+    <label>Task <input name="text" required></label>
+    <label>Due <input name="due" type="date"></label>
+    <label>Area <input name="area" list="area-list"></label>
+    <label>Promised to <input name="for"></label>
+    <div class="row">
+      <button>Save</button>
+      <button type="button" id="edit-cancel" class="quiet">Cancel</button>
+      <button type="button" id="edit-delete" class="quiet danger">Delete</button>
+    </div>
+  </form>
+</dialog>
+<datalist id="area-list"></datalist>
+</body>
+</html>
